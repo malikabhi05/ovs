@@ -1094,10 +1094,10 @@ xlate_xbridge_set(struct xbridge *xbridge,
         xbridge->mbridge = mbridge_ref(mbridge);
     }
 
-    if (xbridge->sflow != sflow) {
+    /*if (xbridge->sflow != sflow) {
         dpif_sflow_unref(xbridge->sflow);
         xbridge->sflow = dpif_sflow_ref(sflow);
-    }
+    }*/
 
     if (xbridge->ipfix != ipfix) {
         dpif_ipfix_unref(xbridge->ipfix);
@@ -1438,7 +1438,7 @@ xlate_xbridge_remove(struct xlate_cfg *xcfg, struct xbridge *xbridge)
     mac_learning_unref(xbridge->ml);
     mcast_snooping_unref(xbridge->ms);
     mbridge_unref(xbridge->mbridge);
-    dpif_sflow_unref(xbridge->sflow);
+    //dpif_sflow_unref(xbridge->sflow);
     dpif_ipfix_unref(xbridge->ipfix);
     dpif_lsample_unref(xbridge->lsample);
     netflow_unref(xbridge->netflow);
@@ -3503,7 +3503,7 @@ compose_sflow_action(struct xlate_ctx *ctx)
     userspace.tunnel_out_port = ODPP_NONE;
     userspace.include_actions = true;
 
-    args.probability = dpif_sflow_get_probability(sflow);
+    //args.probability = dpif_sflow_get_probability(sflow);
     args.userspace = &userspace;
 
     return compose_sample_action(ctx, &args);
@@ -3586,13 +3586,13 @@ fix_sflow_action(struct xlate_ctx *ctx, unsigned int user_cookie_offset)
         cookie->sflow.output = 0x40000000 | 256;
         break;
 
-    case 1:
+    /*case 1:
         cookie->sflow.output = dpif_sflow_odp_port_to_ifindex(
             ctx->xbridge->sflow, ctx->sflow_odp_port);
         if (cookie->sflow.output) {
             break;
         }
-        /* Fall through. */
+         Fall through. */
     default:
         /* 0x80000000 means "multiple output ports. */
         cookie->sflow.output = 0x80000000 | ctx->sflow_n_outputs;

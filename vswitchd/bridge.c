@@ -55,7 +55,7 @@
 #include "packets.h"
 #include "openvswitch/poll-loop.h"
 #include "seq.h"
-#include "sflow_api.h"
+//#include "sflow_api.h"
 #include "sha1.h"
 #include "openvswitch/shash.h"
 #include "smap.h"
@@ -1505,17 +1505,19 @@ bridge_configure_sflow(struct bridge *br, int *sflow_bridge_number)
     sset_init(&oso.targets);
     sset_add_array(&oso.targets, cfg->targets, cfg->n_targets);
 
-    oso.sampling_rate = SFL_DEFAULT_SAMPLING_RATE;
+    //oso.sampling_rate = SFL_DEFAULT_SAMPLING_RATE;
+    oso.sampling_rate = 0;
     if (cfg->sampling) {
         oso.sampling_rate = *cfg->sampling;
     }
 
-    oso.polling_interval = SFL_DEFAULT_POLLING_INTERVAL;
+    //oso.polling_interval = SFL_DEFAULT_POLLING_INTERVAL;
+    oso.polling_interval = 0;
     if (cfg->polling) {
         oso.polling_interval = *cfg->polling;
     }
 
-    oso.header_len = SFL_DEFAULT_HEADER_SIZE;
+    //oso.header_len = SFL_DEFAULT_HEADER_SIZE;
     if (cfg->header) {
         oso.header_len = *cfg->header;
     }
@@ -1583,9 +1585,9 @@ bridge_configure_ipfix(struct bridge *br)
 
         if (be_cfg->sampling) {
             be_opts.sampling_rate = *be_cfg->sampling;
-        } else {
+        } /*else {
             be_opts.sampling_rate = SFL_DEFAULT_SAMPLING_RATE;
-        }
+        }*/
         if (be_cfg->obs_domain_id) {
             be_opts.obs_domain_id = *be_cfg->obs_domain_id;
         }

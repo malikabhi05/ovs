@@ -38,8 +38,6 @@ ofproto_libofproto_la_SOURCES = \
 	ofproto/ofproto-dpif-monitor.h \
 	ofproto/ofproto-dpif-rid.c \
 	ofproto/ofproto-dpif-rid.h \
-	ofproto/ofproto-dpif-sflow.c \
-	ofproto/ofproto-dpif-sflow.h \
 	ofproto/ofproto-dpif-trace.c \
 	ofproto/ofproto-dpif-trace.h \
 	ofproto/ofproto-dpif-upcall.c \
@@ -58,9 +56,9 @@ ofproto_libofproto_la_SOURCES = \
 
 ofproto_libofproto_la_CPPFLAGS = $(AM_CPPFLAGS)
 ofproto_libofproto_la_CFLAGS = $(AM_CFLAGS)
-ofproto_libofproto_la_LIBADD = lib/libsflow.la
+#ofproto_libofproto_la_LIBADD = lib/libsflow.la
 if WIN32
-ofproto_libofproto_la_LIBADD += ${PTHREAD_LIBS}
+ofproto_libofproto_la_LIBADD = ${PTHREAD_LIBS}
 endif
 
 pkgconfig_DATA += \

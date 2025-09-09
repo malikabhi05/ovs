@@ -210,7 +210,8 @@ dist-hook-git: distfiles
 	  (cd $(srcdir) && git ls-files) | grep -v '\.gitignore$$' | \
 	    grep -v '\.gitattributes$$' | \
 	    LC_ALL=C sort -u > all-gitfiles; \
-	  LC_ALL=C comm -1 -3 distfiles all-gitfiles > missing-distfiles; \
+	  LC_ALL=C comm -1 -3 distfiles all-gitfiles | \
+	    grep -Ev '^(lib/sflow\.h|lib/sflow_agent\.c|lib/sflow_api\.h|lib/sflow_poller\.c|lib/sflow_receiver\.c|lib/sflow_sampler\.c|ofproto/ofproto-dpif-sflow\.c|ofproto/ofproto-dpif-sflow\.h)$$' > missing-distfiles; \
 	  if test -s missing-distfiles; then \
 	    echo "The following files are in git but not the distribution:"; \
 	    cat missing-distfiles; \

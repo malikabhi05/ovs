@@ -47,7 +47,7 @@
 #include "ofproto-dpif-mirror.h"
 #include "ofproto-dpif-monitor.h"
 #include "ofproto-dpif-rid.h"
-#include "ofproto-dpif-sflow.h"
+//#include "ofproto-dpif-sflow.h"
 #include "ofproto-dpif-trace.h"
 #include "ofproto-dpif-upcall.h"
 #include "ofproto-dpif-lsample.h"
@@ -1957,7 +1957,7 @@ destruct(struct ofproto *ofproto_, bool del)
     mbridge_unref(ofproto->mbridge);
 
     netflow_unref(ofproto->netflow);
-    dpif_sflow_unref(ofproto->sflow);
+    //dpif_sflow_unref(ofproto->sflow);
     dpif_ipfix_unref(ofproto->ipfix);
     dpif_lsample_unref(ofproto->lsample);
     hmap_destroy(&ofproto->bundles);
@@ -2016,9 +2016,9 @@ run(struct ofproto *ofproto_)
     if (ofproto->netflow) {
         netflow_run(ofproto->netflow);
     }
-    if (ofproto->sflow) {
+    /*if (ofproto->sflow) {
         dpif_sflow_run(ofproto->sflow);
-    }
+    }*/
     if (ofproto->ipfix) {
         dpif_ipfix_run(ofproto->ipfix);
     }
@@ -2109,9 +2109,9 @@ ofproto_dpif_wait(struct ofproto *ofproto_)
         return;
     }
 
-    if (ofproto->sflow) {
+    /*if (ofproto->sflow) {
         dpif_sflow_wait(ofproto->sflow);
-    }
+    }*/
     if (ofproto->ipfix) {
         dpif_ipfix_wait(ofproto->ipfix);
     }
@@ -2285,9 +2285,9 @@ port_construct(struct ofport *port_)
     }
     dpif_port_destroy(&dpif_port);
 
-    if (ofproto->sflow) {
+    /*if (ofproto->sflow) {
         dpif_sflow_add_port(ofproto->sflow, port_, port->odp_port);
-    }
+    }*/
     if (ofproto->ipfix) {
        dpif_ipfix_add_port(ofproto->ipfix, port_, port->odp_port);
     }
@@ -2365,9 +2365,9 @@ port_destruct(struct ofport *port_, bool del)
         stp_port_disable(port->stp_port);
     }
     set_rstp_port(port_, NULL);
-    if (ofproto->sflow) {
+    /*if (ofproto->sflow) {
         dpif_sflow_del_port(ofproto->sflow, port->odp_port);
-    }
+    }*/
     if (ofproto->ipfix) {
        dpif_ipfix_del_port(ofproto->ipfix, port->odp_port);
     }
@@ -2436,7 +2436,7 @@ static int
 set_sflow(struct ofproto *ofproto_,
           const struct ofproto_sflow_options *sflow_options)
 {
-    struct ofproto_dpif *ofproto = ofproto_dpif_cast(ofproto_);
+    /*struct ofproto_dpif *ofproto = ofproto_dpif_cast(ofproto_);
     struct dpif_sflow *ds = ofproto->sflow;
 
     if (sflow_options) {
@@ -2459,7 +2459,7 @@ set_sflow(struct ofproto *ofproto_,
             ofproto->backer->need_revalidate = REV_RECONFIGURE;
             ofproto->sflow = NULL;
         }
-    }
+    }*/
     return 0;
 }
 

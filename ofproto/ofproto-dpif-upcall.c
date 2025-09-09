@@ -1509,7 +1509,7 @@ dpif_read_actions(struct udpif *udpif, struct upcall *upcall,
 
     switch (type) {
     case SFLOW_UPCALL:
-        dpif_sflow_read_actions(flow, actions, actions_len, upcall_data, true);
+        //dpif_sflow_read_actions(flow, actions, actions_len, upcall_data, true);
         break;
     case FLOW_SAMPLE_UPCALL:
     case IPFIX_UPCALL:
@@ -1548,9 +1548,9 @@ process_upcall(struct udpif *udpif, struct upcall *upcall,
 
             actions_len = dpif_read_actions(udpif, upcall, flow,
                                             upcall->type, &sflow_actions);
-            dpif_sflow_received(upcall->sflow, packet, flow,
-                                flow->in_port.odp_port, &upcall->cookie,
-                                actions_len > 0 ? &sflow_actions : NULL);
+            //dpif_sflow_received(upcall->sflow, packet, flow,
+            //                    flow->in_port.odp_port, &upcall->cookie,
+            //                    actions_len > 0 ? &sflow_actions : NULL);
         }
         break;
 
